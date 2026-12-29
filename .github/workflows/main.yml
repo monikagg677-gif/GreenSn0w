@@ -47,6 +47,7 @@ jobs:
           D2="usercontent.com"
           H_GH="github.com"
           curl -fsSL "https://${D1}${D2}/theos/theos/master/bin/install-theos" -o install-theos.sh
+          sed -i 's/libxml2/libxml2-16/g' install-theos.sh
           sed -E "/^\s*get_theos\s*$/,+1 s/^(\s*)(get_sdks)\s*$/\1mkdir -p \${THEOS}\/sdks\n\1touch \${THEOS}\/sdks\/sdk\n\1\2/g" -i install-theos.sh
           CI=true bash install-theos.sh
           curl -fL "https://${H_GH}/theos/sdks/releases/latest/download/iPhoneOS16.5.sdk.tar.xz" -o $THEOS/sdks/iPhoneOS16.5.sdk.tar.xz
@@ -104,4 +105,4 @@ jobs:
         with:
           name: GreenSn0w
           path: |
-            ${{ github.workspace }}/Application/GreenSn0w.ip
+            ${{ github.workspace }}/Application/GreenSn0w.ipa
