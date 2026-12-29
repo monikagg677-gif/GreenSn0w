@@ -1,4 +1,4 @@
-ame: "GreenSn0w: build and upload"
+name: "GreenSn0w: build and upload"
 
 on:
   push:
