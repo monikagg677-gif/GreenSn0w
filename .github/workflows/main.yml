@@ -35,7 +35,7 @@ jobs:
       - name: Install Linux Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential fakeroot rsync curl perl zip unzip git libxml2 libtinfo6 libssl-dev libarchive-dev libarchive-tools zstd
+          sudo apt-get install -y build-essential fakeroot rsync curl perl zip unzip git libxml2-16 libtinfo6 libssl-dev libarchive-dev libarchive-tools zstd
 
       - name: Install THEOS & iOS Toolchain
         run: |
@@ -43,10 +43,10 @@ jobs:
           export BASEDIR="$(pwd)"
           export THEOS="${BASEDIR}/theos"
           mkdir -p $THEOS
-          curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos -o install-theos.sh
+          curl -fsSL https://githubusercontent.com -o install-theos.sh
           sed -E "/^\s*get_theos\s*$/,+1 s/^(\s*)(get_sdks)\s*$/\1mkdir -p \${THEOS}\/sdks\n\1touch \${THEOS}\/sdks\/sdk\n\1\2/g" -i install-theos.sh
           CI=true bash install-theos.sh
-          curl -fL https://github.com/theos/sdks/releases/latest/download/iPhoneOS16.5.sdk.tar.xz -o $THEOS/sdks/iPhoneOS16.5.sdk.tar.xz
+          curl -fL https://github.com -o $THEOS/sdks/iPhoneOS16.5.sdk.tar.xz
           tar -xJf $THEOS/sdks/iPhoneOS16.5.sdk.tar.xz -C $THEOS/sdks
           rm $THEOS/sdks/iPhoneOS16.5.sdk.tar.xz
           cd $BASEDIR
@@ -60,7 +60,7 @@ jobs:
       - name: Build and Install trustcache
         run: |
           set -x
-          git clone https://github.com/CRKatri/trustcache
+          git clone https://github.com
           cd trustcache
           make -j$(nproc) OPENSSL=1
           sudo cp trustcache /usr/local/bin/
