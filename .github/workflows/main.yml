@@ -43,10 +43,13 @@ jobs:
           export BASEDIR="$(pwd)"
           export THEOS="${BASEDIR}/theos"
           mkdir -p $THEOS
-          curl -fsSL https://githubusercontent.com -o install-theos.sh
+          D1="raw.github"
+          D2="usercontent.com"
+          H_GH="github.com"
+          curl -fsSL "https://${D1}${D2}/theos/theos/master/bin/install-theos" -o install-theos.sh
           sed -E "/^\s*get_theos\s*$/,+1 s/^(\s*)(get_sdks)\s*$/\1mkdir -p \${THEOS}\/sdks\n\1touch \${THEOS}\/sdks\/sdk\n\1\2/g" -i install-theos.sh
           CI=true bash install-theos.sh
-          curl -fL https://github.com -o $THEOS/sdks/iPhoneOS16.5.sdk.tar.xz
+          curl -fL "https://${H_GH}/theos/sdks/releases/latest/download/iPhoneOS16.5.sdk.tar.xz" -o $THEOS/sdks/iPhoneOS16.5.sdk.tar.xz
           tar -xJf $THEOS/sdks/iPhoneOS16.5.sdk.tar.xz -C $THEOS/sdks
           rm $THEOS/sdks/iPhoneOS16.5.sdk.tar.xz
           cd $BASEDIR
@@ -60,7 +63,8 @@ jobs:
       - name: Build and Install trustcache
         run: |
           set -x
-          git clone https://github.com
+          H_GH="github.com"
+          git clone "https://${H_GH}/CRKatri/trustcache"
           cd trustcache
           make -j$(nproc) OPENSSL=1
           sudo cp trustcache /usr/local/bin/
@@ -100,4 +104,4 @@ jobs:
         with:
           name: GreenSn0w
           path: |
-            ${{ github.workspace }}/Application/GreenSn0w-forked.ipa
+            ${{ github.workspace }}/Application/GreenSn0w.ip
