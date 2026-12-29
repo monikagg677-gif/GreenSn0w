@@ -100,4 +100,4 @@ jobs:
         with:
           name: GreenSn0w
           path: |
-            ${{ github.workspace }}/Application/GreenSn0w.ipa
+            ${{ github.workspace }}/Application/GreenSn0w-forked.ipa
